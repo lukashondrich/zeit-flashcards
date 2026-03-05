@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEIT Interview Prep — Flashcards</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #1a1a1a;
+  --ink-light: #4a4a4a;
+  --ink-faint: #8a8a8a;
+  --paper: #f6f3ee;
+  --paper-warm: #ede8df;
+  --paper-dark: #d9d3c7;
+  --red: #c8102e;
+  --red-dark: #a00d24;
+  --green: #2e7d32;
+  --green-light: #e8f5e9;
+  --amber: #e65100;
+  --amber-light: #fff3e0;
+  --card-bg: #fffdf8;
+  --shadow: 0 2px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', 'Menlo', monospace;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { font-size: 16px; }
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══ TEXTURE OVERLAY ═══ */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══ HEADER ═══ */
+header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.logo .accent {
+  color: var(--red);
+  font-style: italic;
+}
+
+.logo .divider {
+  color: rgba(255,255,255,0.2);
+  font-weight: 300;
+  font-family: var(--sans);
+}
+
+.logo .subtitle {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.header-stats {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.stat {
+  text-align: center;
+  line-height: 1.2;
+}
+
+.stat-number {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--paper);
+}
+
+.stat-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+}
+
+.progress-bar-container {
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--red-dark));
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  right: 0; top: -1px; bottom: -1px;
+  width: 20px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+  border-radius: 0 2px 2px 0;
+}
+
+/* ═══ CATEGORY NAV ═══ */
+.category-nav {
+  padding: 1.2rem 2rem;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.category-nav::-webkit-scrollbar { display: none; }
+
+.cat-btn {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.9rem;
+  border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: rgba(255,255,255,0.55);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition);
+  text-transform: uppercase;
+}
+
+.cat-btn:hover {
+  border-color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.85);
+}
+
+.cat-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+.cat-btn .count {
+  display: inline-block;
+  margin-left: 0.35rem;
+  opacity: 0.5;
+  font-size: 0.65rem;
+}
+
+/* ═══ MAIN AREA ═══ */
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 6rem;
+}
+
+/* ═══ CARD COUNTER ═══ */
+.card-position {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.card-position .current {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ═══ FLASHCARD ═══ */
+.card-scene {
+  perspective: 1200px;
+  margin-bottom: 2rem;
+  min-height: 320px;
+}
+
+.card {
+  width: 100%;
+  min-height: 320px;
+  position: relative;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  min-height: 320px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.card-front, .card-back {
+  background: var(--card-bg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.card-category {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  padding: 1.2rem 1.8rem 0;
+}
+
+.card-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.card-front .card-content {
+  text-align: center;
+}
+
+.card-front .card-text {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 36rem;
+}
+
+.card-back .card-text {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ink-light);
+  width: 100%;
+  max-width: 36rem;
+}
+
+.card-back .card-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.card-back .card-text code {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  background: var(--paper-warm);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+.card-back .card-text pre {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  background: var(--ink);
+  color: #e0ddd5;
+  padding: 1rem 1.2rem;
+  border-radius: 3px;
+  margin: 0.8rem 0;
+  overflow-x: auto;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.card-back .card-text ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card-back .card-text ul li {
+  position: relative;
+  padding-left: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-back .card-text ul li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.card-hint {
+  text-align: center;
+  padding: 0.8rem;
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+  border-top: 1px solid rgba(0,0,0,0.04);
+}
+
+/* ═══ CONTROLS ═══ */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.ctrl-btn {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid var(--paper-dark);
+  background: var(--card-bg);
+  color: var(--ink-light);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ctrl-btn:hover {
+  border-color: var(--ink-light);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.ctrl-btn.know {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--green-light);
+}
+
+.ctrl-btn.know:hover {
+  background: var(--green);
+  color: white;
+}
+
+.ctrl-btn.dunno {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: var(--amber-light);
+}
+
+.ctrl-btn.dunno:hover {
+  background: var(--amber);
+  color: white;
+}
+
+.ctrl-btn .key {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  background: rgba(0,0,0,0.06);
+  padding: 0.15em 0.4em;
+  border-radius: 2px;
+  min-width: 1.4em;
+  text-align: center;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* ═══ FILTER BAR ═══ */
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--paper-dark);
+  background: transparent;
+  color: var(--ink-faint);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover { color: var(--ink); border-color: var(--ink-light); }
+.filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* ═══ EMPTY STATE ═══ */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.empty-state h2 {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+  color: var(--green);
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+  margin-bottom: 1.5rem;
+}
+
+/* ═══ KEYBOARD HINT FOOTER ═══ */
+.keyboard-hints {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--ink);
+  color: rgba(255,255,255,0.4);
+  padding: 0.6rem 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.65rem;
+  font-family: var(--sans);
+  letter-spacing: 0.04em;
+  z-index: 50;
+}
+
+.keyboard-hints kbd {
+  font-family: var(--mono);
+  background: rgba(255,255,255,0.1);
+  padding: 0.1em 0.45em;
+  border-radius: 2px;
+  font-size: 0.62rem;
+  margin-right: 0.3rem;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  .header-top { padding: 0.8rem 1rem; }
+  .logo { font-size: 1.2rem; }
+  .logo .subtitle { display: none; }
+  .category-nav { padding: 0.8rem 1rem; }
+  main { padding: 1.5rem 1rem 5rem; }
+  .card-front .card-text { font-size: 1.1rem; }
+  .controls { flex-wrap: wrap; }
+  .keyboard-hints { display: none; }
+  .header-stats { gap: 0.8rem; }
+  .stat-number { font-size: 1.1rem; }
+}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-scene {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.card-scene.switching {
+  animation: fadeInUp 0.3s ease-out;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">
+      DIE ZEIT <span class="accent">Prep</span>
+      <span class="divider">|</span>
+      <span class="subtitle">Senior AI / NLP Solution Engineer</span>
+    </div>
+    <div class="header-stats">
+      <div class="stat">
+        <div class="stat-number" id="statKnown">0</div>
+        <div class="stat-label">Known</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="statRemaining">0</div>
+        <div class="stat-label">Remaining</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="statTotal">0</div>
+        <div class="stat-label">Total</div>
+      </div>
+    </div>
+  </div>
+  <div class="category-nav" id="categoryNav"></div>
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar" style="width:0%"></div>
+  </div>
+</header>
+
+<main>
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">All Cards</button>
+    <button class="filter-btn" data-filter="unseen" onclick="setFilter('unseen')">Unseen</button>
+    <button class="filter-btn" data-filter="unknown" onclick="setFilter('unknown')">Needs Work</button>
+    <button class="filter-btn" data-filter="known" onclick="setFilter('known')">Known</button>
+    <button class="filter-btn" data-filter="shuffle" onclick="toggleShuffle()">Shuffle</button>
+  </div>
+
+  <div class="card-position" id="cardPosition"></div>
+
+  <div class="card-scene" id="cardScene">
+    <div class="card" id="card" onclick="flipCard()">
+      <div class="card-face card-front">
+        <div class="card-category" id="frontCategory"></div>
+        <div class="card-content">
+          <div class="card-text" id="frontText"></div>
+        </div>
+        <div class="card-hint">Click or press Space to reveal answer</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-category" id="backCategory"></div>
+        <div class="card-content">
+          <div class="card-text" id="backText"></div>
+        </div>
+        <div class="card-hint">Rate your knowledge, then press &rarr; for next</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn dunno" onclick="markCard('unknown')">
+      Needs Work <span class="key">1</span>
+    </button>
+    <button class="ctrl-btn" onclick="prevCard()">
+      &larr; Prev <span class="key">&larr;</span>
+    </button>
+    <button class="ctrl-btn" onclick="nextCard()">
+      Next &rarr; <span class="key">&rarr;</span>
+    </button>
+    <button class="ctrl-btn know" onclick="markCard('known')">
+      Got It <span class="key">2</span>
+    </button>
+  </div>
+
+  <div class="empty-state" id="emptyState" style="display:none">
+    <h2>All cards reviewed!</h2>
+    <p>Switch filters or categories to keep studying.</p>
+    <button class="ctrl-btn" onclick="resetAll()" style="margin:0 auto">Reset All Progress</button>
+  </div>
+</main>
+
+<div class="keyboard-hints">
+  <span><kbd>Space</kbd> Flip</span>
+  <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> Navigate</span>
+  <span><kbd>1</kbd> Needs Work</span>
+  <span><kbd>2</kbd> Got It</span>
+  <span><kbd>S</kbd> Shuffle</span>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// FLASHCARD DATA — from zeit_prep.md
+// ══════════════════════════════════════════
+
+const cards = [
+
+  // ─── A1: MODEL NAMES & SPECS ───
+  {
+    cat: "A1: Model Names",
+    q: "What is the default multilingual model for German semantic similarity?",
+    a: "<strong>paraphrase-multilingual-MiniLM-L12-v2</strong><ul><li>Multilingual support</li><li>384 dimensions</li><li>Good balance of speed and quality for German text</li></ul>"
+  },
+  {
+    cat: "A1: Model Names",
+    q: "Which model is English-only and faster than MiniLM-L12?",
+    a: "<strong>all-MiniLM-L6-v2</strong><ul><li>English-only</li><li>Faster inference (fewer layers: 6 vs 12)</li><li>Not suitable for German tasks</li></ul>"
+  },
+  {
+    cat: "A1: Model Names",
+    q: "Which model is used for re-ranking search results?",
+    a: "<strong>cross-encoder/ms-marco-MiniLM-L-6-v2</strong><ul><li>Cross-encoder architecture (encodes query+doc together)</li><li>Much more accurate than bi-encoder</li><li>Too slow for full corpus — use in two-stage retrieval</li></ul>"
+  },
+  {
+    cat: "A1: Model Names",
+    q: "Which model is a German BERT good for probing/analysis?",
+    a: "<strong>deepset/gbert-base</strong><ul><li>768 dimensions</li><li>German BERT variant</li><li>Good for probing classifiers and bias analysis</li></ul>"
+  },
+  {
+    cat: "A1: Model Names",
+    q: "Name the two NER models you should know.",
+    a: "<ul><li><strong>fhswf/bert_de_ner</strong> — German NER, fine-tuned on GermEval2014</li><li><strong>dslim/bert-base-NER</strong> — Multilingual NER</li></ul>"
+  },
+  {
+    cat: "A1: Model Names",
+    q: "What are the two spaCy German models?",
+    a: "<ul><li><strong>de_core_news_sm</strong> — small, fast</li><li><strong>de_core_news_lg</strong> — large, more accurate</li></ul><pre>import spacy\nnlp = spacy.load(\"de_core_news_sm\")</pre>"
+  },
+
+  // ─── A3: GERMAN NER CHALLENGES ───
+  {
+    cat: "A3: German NER",
+    q: "Name all 6 German NER challenges.",
+    a: "<ul><li><strong>Capitalization useless</strong> — all nouns capitalized in German</li><li><strong>Compound nouns</strong> — \"Bundesgesundheitsministerium\" contains ORG</li><li><strong>Flexible word order / case system</strong> — subject can appear anywhere</li><li><strong>Gendered forms</strong> — Politiker/Politikerin/Politiker:innen</li><li><strong>Umlaut encoding</strong> — ä, ö, ü, ß can break tokenizers</li><li><strong>Abbreviations</strong> — BVerfG, CDU/CSU, SPD</li></ul>"
+  },
+  {
+    cat: "A3: German NER",
+    q: "Why is capitalization useless for German NER?",
+    a: "In German, <strong>all nouns are capitalized</strong>, not just proper nouns. So you can't use capitalization as a signal for named entities like you can in English."
+  },
+  {
+    cat: "A3: German NER",
+    q: "What is the compound noun problem in German NER?",
+    a: "German creates long compound words like <strong>\"Bundesgesundheitsministerium\"</strong> (Federal Ministry of Health) — a single token that contains an ORG entity. The model needs to recognize entities inside compounds."
+  },
+  {
+    cat: "A3: German NER",
+    q: "Why do gendered forms cause NER problems in German?",
+    a: "The same entity can appear as <strong>Politiker / Politikerin / Politiker:innen</strong>. These are all the same role but surface as different tokens. Entity deduplication and coreference become harder."
+  },
+
+  // ─── A4: EVALUATION TRICKS ───
+  {
+    cat: "A4: Eval Tricks",
+    q: "Name all 8 retrieval evaluation tricks.",
+    a: "<ul><li><strong>Self-retrieval</strong> — query with title, expect itself as #1</li><li><strong>Section consistency</strong> — top results share category</li><li><strong>Keyword baseline comparison</strong> — compare disagreements</li><li><strong>Reciprocal nearest neighbors</strong> — if A→B, does B→A?</li><li><strong>Known duplicates/series</strong> — should find each other</li><li><strong>Intruder detection</strong> — unrelated article shouldn't rank high</li><li><strong>Embedding visualization</strong> — t-SNE colored by section</li><li><strong>Score distribution</strong> — check for clear dropoff</li></ul>"
+  },
+  {
+    cat: "A4: Eval Tricks",
+    q: "What is the self-retrieval test?",
+    a: "Query the search system <strong>with an article's own title</strong>. That article should appear as the <strong>#1 result</strong>. If it doesn't, something is fundamentally wrong with the embeddings or search."
+  },
+  {
+    cat: "A4: Eval Tricks",
+    q: "What does a compressed score distribution tell you?",
+    a: "If all similarity scores are clustered in a narrow range (e.g., 0.72–0.78), the model <strong>isn't discriminating well</strong> between relevant and irrelevant results. You want a <strong>clear dropoff</strong> between top results and the rest."
+  },
+  {
+    cat: "A4: Eval Tricks",
+    q: "What is the reciprocal nearest neighbor check?",
+    a: "If article A's nearest neighbor is B, does B also find A as a near neighbor? <strong>Asymmetric relationships</strong> can reveal problems with how the embedding space is structured."
+  },
+  {
+    cat: "A4: Eval Tricks",
+    q: "What is the intruder detection test?",
+    a: "Mix an <strong>obviously unrelated article</strong> into a set of related ones. If the intruder ranks highly in search results, the model isn't capturing semantic relevance properly."
+  },
+
+  // ─── A5: RAG FAILURE MODES ───
+  {
+    cat: "A5: RAG Failures",
+    q: "What are the RAG failure modes at the Retrieval stage?",
+    a: "<ul><li><strong>Vocabulary mismatch</strong> — query uses different terms than documents</li><li><strong>Entity resolution</strong> — same entity, different names</li><li><strong>Temporal reasoning</strong> — \"recent\" or \"latest\" not embedded well</li><li><strong>Chunking artifacts</strong> — relevant info split across chunks</li></ul>"
+  },
+  {
+    cat: "A5: RAG Failures",
+    q: "What are the RAG failure modes at the Context Assembly stage?",
+    a: "<ul><li><strong>Too much context</strong> — LLM loses focus with irrelevant chunks</li><li><strong>Contradictory sources</strong> — conflicting information confuses generation</li><li><strong>Missing attribution</strong> — can't trace answer back to source</li></ul>"
+  },
+  {
+    cat: "A5: RAG Failures",
+    q: "What are the RAG failure modes at the Generation stage?",
+    a: "<ul><li><strong>Hallucination</strong> — generates info not in context</li><li><strong>Synthesis errors</strong> — incorrectly combines information from multiple sources</li><li><strong>Recency bias</strong> — favors recent info regardless of relevance</li><li><strong>Overconfident tone</strong> — presents uncertain answers as definitive</li></ul>"
+  },
+
+  // ─── A7: ARCHITECTURE PATTERNS ───
+  {
+    cat: "A7: Architecture",
+    q: "Describe the Semantic Search architecture pattern.",
+    a: "<pre>Query → Embed → Cosine Similarity → Top-K → Display</pre><ul><li>Single-stage retrieval</li><li>Bi-encoder embeds query and docs independently</li><li>Fast but less precise than two-stage</li></ul>"
+  },
+  {
+    cat: "A7: Architecture",
+    q: "Describe the Two-Stage Retrieval architecture.",
+    a: "<pre>Query → Bi-encoder (fast, top-50)\n      → Cross-encoder (precise, re-rank)\n      → Top-5</pre><ul><li>Bi-encoder narrows candidates quickly</li><li>Cross-encoder scores query+doc pairs precisely</li><li>Best accuracy with acceptable speed</li></ul>"
+  },
+  {
+    cat: "A7: Architecture",
+    q: "Describe the RAG architecture pattern.",
+    a: "<pre>Query → Embed → Retrieve Top-K\n      → Construct Prompt with Sources\n      → LLM → Cited Answer</pre><ul><li>Grounds LLM output in retrieved evidence</li><li>Enables source attribution</li><li>Controls hallucination</li></ul>"
+  },
+  {
+    cat: "A7: Architecture",
+    q: "Describe the Hybrid Search architecture.",
+    a: "<pre>Query → Semantic scores + BM25 keyword scores\n      → Weighted combination → Top-K</pre><ul><li>Semantic catches meaning, BM25 catches exact terms</li><li>Handles cases where one approach fails</li><li>Weight tuning needed (typically 0.7 semantic / 0.3 BM25)</li></ul>"
+  },
+
+  // ─── A8: KEY NUMBERS ───
+  {
+    cat: "A8: Key Numbers",
+    q: "What are the embedding dimensions for MiniLM-L12 and BERT-base?",
+    a: "<ul><li><strong>MiniLM-L12:</strong> 384 dimensions (12 heads × 32 per head)</li><li><strong>BERT-base:</strong> 768 dimensions (12 heads × 64 per head)</li></ul>"
+  },
+  {
+    cat: "A8: Key Numbers",
+    q: "What are the key latency numbers for search operations?",
+    a: "<ul><li><strong>Bi-encoder query:</strong> ~10ms</li><li><strong>Cosine similarity over 500k:</strong> ~100ms</li><li><strong>Cross-encoder per pair:</strong> ~20–50ms</li><li><strong>Cross-encoder over 500k:</strong> hours (that's why two-stage!)</li></ul>"
+  },
+  {
+    cat: "A8: Key Numbers",
+    q: "How much memory for 500k articles with MiniLM embeddings?",
+    a: "<strong>~750 MB</strong><br><br>Calculation: 500,000 × 384 dimensions × 4 bytes (float32) ≈ 750 MB in memory"
+  },
+
+  // ─── B1: EMBEDDINGS & SIMILARITY ───
+  {
+    cat: "B1: Embeddings",
+    q: "Why cosine similarity and not Euclidean distance?",
+    a: "Cosine similarity measures <strong>direction</strong>, not magnitude. Two documents about the same topic will point in a similar direction regardless of length. Euclidean distance is affected by vector magnitude, so longer documents would seem more \"distant\" even if semantically similar."
+  },
+  {
+    cat: "B1: Embeddings",
+    q: "What does the embedding dimension represent?",
+    a: "The dimension = <strong>attention heads × dimension per head</strong>.<br><br>MiniLM-L12: 12 heads × 32 = 384d<br>BERT-base: 12 heads × 64 = 768d<br><br>Each dimension captures a learned semantic feature. More dimensions = more expressive but more memory."
+  },
+  {
+    cat: "B1: Embeddings",
+    q: "Why do multilingual models work?",
+    a: "They create a <strong>shared embedding space across languages</strong>. \"Katze\" (German) and \"cat\" (English) end up near each other because the model was trained on parallel/aligned multilingual data. This enables cross-lingual search and transfer."
+  },
+  {
+    cat: "B1: Embeddings",
+    q: "When do embeddings fail?",
+    a: "<ul><li><strong>Very domain-specific jargon</strong> — terms not seen in training</li><li><strong>Rare entities</strong> — unusual names, new organizations</li><li><strong>Negation</strong> — \"not good\" embeds similarly to \"good\"</li><li><strong>Exact match needs</strong> — searching for specific IDs, codes, or numbers</li></ul>"
+  },
+
+  // ─── B2: RETRIEVAL & SEARCH ───
+  {
+    cat: "B2: Retrieval",
+    q: "Bi-encoder vs Cross-encoder: explain the tradeoff.",
+    a: "<strong>Bi-encoder:</strong> Embeds query and document independently. Can pre-compute doc embeddings. Fast (~10ms). Less accurate.<br><br><strong>Cross-encoder:</strong> Takes (query, doc) pair as single input. Captures fine-grained interactions. Slow (~20-50ms per pair). Much more accurate.<br><br>Solution: <strong>two-stage retrieval</strong> — bi-encoder for top-50, cross-encoder to re-rank to top-5."
+  },
+  {
+    cat: "B2: Retrieval",
+    q: "Why does hybrid search (semantic + BM25) beat either alone?",
+    a: "<ul><li><strong>Semantic</strong> catches meaning/paraphrase but misses exact keywords</li><li><strong>BM25</strong> catches exact term matches but misses semantic similarity</li><li>Combined: handles both \"related meaning\" and \"exact term\" queries</li><li>Example: searching for \"Merkel\" — BM25 catches the exact name, semantic catches articles about \"the chancellor\"</li></ul>"
+  },
+  {
+    cat: "B2: Retrieval",
+    q: "What is FAISS/HNSW and why is brute-force not enough?",
+    a: "<strong>Approximate Nearest Neighbors (ANN)</strong> algorithms:<ul><li><strong>FAISS</strong> — Facebook's library for efficient similarity search</li><li><strong>HNSW</strong> — Hierarchical Navigable Small World graphs</li></ul>Brute-force cosine similarity is O(n). For millions of vectors, ANN gives ~95%+ recall in sub-millisecond time using index structures."
+  },
+  {
+    cat: "B2: Retrieval",
+    q: "Name the chunking strategies and when to use each.",
+    a: "<ul><li><strong>Fixed-size with overlap</strong> — simple, predictable chunk sizes, overlap prevents info loss at boundaries</li><li><strong>Paragraph-based</strong> — respects natural boundaries, variable sizes</li><li><strong>Sentence-window</strong> — embed single sentence, retrieve surrounding context window for generation</li></ul>For news articles: paragraph-based is often best because articles have natural section structure."
+  },
+  {
+    cat: "B2: Retrieval",
+    q: "Filter-then-rank vs rank-then-filter: which is correct?",
+    a: "<strong>Filter-then-rank</strong> is usually correct for <strong>hard constraints</strong> (date range, section). Ranking only relevant candidates.<br><br><strong>Rank-then-filter</strong> can <strong>remove all good results</strong> if the top-K happen to not match the filter. Use only for soft/optional filters.<br><br>Implementation trick: set <code>sims[~mask] = -1</code> before ranking."
+  },
+
+  // ─── B3: RAG ARCHITECTURE ───
+  {
+    cat: "B3: RAG",
+    q: "Why RAG over pure LLM?",
+    a: "<ul><li><strong>Grounding</strong> — answers based on actual documents, not parametric memory</li><li><strong>Attribution</strong> — can cite specific sources</li><li><strong>Freshness</strong> — uses current data, not training cutoff</li><li><strong>Control</strong> — limit scope to your corpus</li><li><strong>Cost</strong> — smaller LLM + retrieval can match larger LLM</li></ul>"
+  },
+  {
+    cat: "B3: RAG",
+    q: "How should you design prompts for grounded generation?",
+    a: "Key principles:<ul><li>\"ONLY use the provided context to answer\"</li><li>\"Cite the source (title, date) for each claim\"</li><li>\"If the context doesn't contain enough information, say so explicitly\"</li><li>\"Do not use prior knowledge\"</li></ul>Include chunk metadata (title, date, URL) in the prompt so the LLM can attribute."
+  },
+  {
+    cat: "B3: RAG",
+    q: "What is confidence signaling in RAG?",
+    a: "Tell the user <strong>how much evidence</strong> was found:<ul><li>High confidence: multiple relevant chunks, high similarity scores</li><li>Medium: some relevant chunks, mixed scores</li><li>Low: few/weak matches — flag uncertainty to user</li></ul>Check the score distribution of retrieved chunks. Clear dropoff = good. Compressed range = uncertain."
+  },
+
+  // ─── B4: NER ───
+  {
+    cat: "B4: NER",
+    q: "Three approaches to NER — when to use each?",
+    a: "<ul><li><strong>Rule-based</strong> (regex, gazetteers) — when you have known entity lists, need deterministic behavior, simple patterns</li><li><strong>Trained model</strong> (BERT fine-tuned) — when you need generalization, have labeled training data, production workloads</li><li><strong>LLM prompting</strong> — for quick prototyping, complex entity types, when no training data available. Slower and more expensive.</li></ul>"
+  },
+  {
+    cat: "B4: NER",
+    q: "Why is entity deduplication separate from NER extraction?",
+    a: "NER extracts <strong>surface forms</strong> — it finds mentions in text. But \"Angela Merkel\", \"Merkel\", \"die Bundeskanzlerin\" are all the same entity.<br><br><strong>Entity deduplication/linking</strong> is a separate step: substring matching, coreference resolution, or linking to a knowledge base. These are different problems requiring different techniques."
+  },
+  {
+    cat: "B4: NER",
+    q: "Why is aggregation_strategy=\"simple\" needed in HuggingFace NER?",
+    a: "BERT uses <strong>subword tokenization</strong>. A word like \"Bundeskanzlerin\" gets split into tokens like [\"Bundes\", \"##kanz\", \"##lerin\"]. Each subtoken gets its own NER label.<br><br><code>aggregation_strategy=\"simple\"</code> merges adjacent subtokens with the same entity label back into a single entity span."
+  },
+  {
+    cat: "B4: NER",
+    q: "How do entity co-occurrence and knowledge graphs connect?",
+    a: "Extract entities from each article → build a <strong>co-occurrence matrix</strong> (which entities appear together) → create a <strong>knowledge graph</strong> with networkx:<ul><li>Nodes = entities (size = frequency)</li><li>Edges = co-occurrence (thickness = count)</li></ul>Reveals relationships the NER model doesn't explicitly detect."
+  },
+
+  // ─── B5: BIAS DETECTION ───
+  {
+    cat: "B5: Bias",
+    q: "What is a paired query audit?",
+    a: "Compare how the system responds to <strong>matched query pairs</strong> that differ only by a protected attribute:<br><br>\"erfolgreicher Politiker\" vs \"erfolgreiche Politikerin\"<br><br>Measure the distance between their result sets. Large differences suggest the embedding encodes gender bias."
+  },
+  {
+    cat: "B5: Bias",
+    q: "What is concept contamination in bias detection?",
+    a: "Test whether adding gender context <strong>changes neutral word representations</strong>. Embed \"kompetent\" alone, then embed \"er ist kompetent\" vs \"sie ist kompetent\".<br><br>If the neutral word's embedding shifts differently depending on gender context, the model has <strong>concept contamination</strong> — gender is \"leaking\" into unrelated concepts."
+  },
+  {
+    cat: "B5: Bias",
+    q: "Why do naive probing classifiers prove nothing?",
+    a: "A probing classifier that finds gender in embeddings might just be detecting <strong>confounders</strong> (topic, style, vocabulary) that correlate with gender.<br><br>Solution: use a <strong>control task</strong> (predict a random label). If the probe is just as good at the random task, it's picking up on surface features, not genuine encoded information."
+  },
+  {
+    cat: "B5: Bias",
+    q: "How does projection debiasing work?",
+    a: "<ul><li>Compute the <strong>gender direction</strong> in embedding space (e.g., difference between average male/female embeddings)</li><li><strong>Project it out</strong> — remove the gender component from all embeddings</li><li>Run <strong>3 evaluation checks</strong>: (1) bias reduced? (2) self-retrieval intact? (3) rankings stable?</li></ul>Must verify debiasing doesn't break useful information."
+  },
+  {
+    cat: "B5: Bias",
+    q: "What are the three types of bias to distinguish?",
+    a: "<ul><li><strong>Corpus bias</strong> — the training data reflects societal biases (e.g., more articles about male politicians)</li><li><strong>Model bias</strong> — the model amplifies or introduces bias beyond what's in the data</li><li><strong>Feedback loop bias</strong> — biased outputs influence future data collection, reinforcing the bias</li></ul>"
+  },
+  {
+    cat: "B5: Bias",
+    q: "What is the party bias audit bonus idea?",
+    a: "Instead of male/female pairs (which are confounded by grammatical gender in German), audit for <strong>political party bias</strong>: CDU vs SPD queries.<br><br>This is <strong>less confounded</strong> because party names don't trigger grammatical gender effects, giving a cleaner signal of actual content bias."
+  },
+  {
+    cat: "B5: Bias",
+    q: "What is the WEAT-style projection bonus idea?",
+    a: "Project entity embeddings onto <strong>normative axes</strong>: gut/schlecht, kompetent/inkompetent.<br><br>This measures <strong>directional bias</strong> — not just \"are these embeddings different?\" but \"in what evaluative direction do they differ?\" More informative than simple distance measures."
+  },
+
+  // ─── B6: EVALUATION & QUALITY ───
+  {
+    cat: "B6: Evaluation",
+    q: "How do you debug bad search results?",
+    a: "Follow this order:<ul><li><strong>1. Check data first</strong> — is the content clean, correctly loaded, no truncation?</li><li><strong>2. Check embedding</strong> — embed a known query, inspect nearest neighbors manually</li><li><strong>3. Check model</strong> — try a different model, compare results</li></ul>Also: <strong>sentence-level debugging</strong> — embed individual sentences to find what drives similarity."
+  },
+  {
+    cat: "B6: Evaluation",
+    q: "What is Spearman rank correlation used for in retrieval?",
+    a: "Use Spearman rank correlation to <strong>compare rankings before and after changes</strong> (e.g., after debiasing, after switching models).<br><br>High correlation = rankings preserved. Low correlation = something fundamentally changed. Helps quantify the impact of modifications."
+  },
+  {
+    cat: "B6: Evaluation",
+    q: "Precision, Recall, F1 — quick definitions for NER.",
+    a: "<ul><li><strong>Precision</strong> — of entities the model found, how many were correct? (avoid false positives)</li><li><strong>Recall</strong> — of entities that exist, how many did the model find? (avoid false negatives)</li><li><strong>F1</strong> — harmonic mean of precision and recall. Balances both.</li></ul>For NER: exact span match is strict; partial overlap is lenient."
+  },
+
+  // ─── B7: SCALING & PRODUCTION ───
+  {
+    cat: "B7: Production",
+    q: "Name vector database options and what ANN means.",
+    a: "<ul><li><strong>FAISS</strong> — Facebook, C++/Python, great for batch/offline</li><li><strong>Qdrant</strong> — Rust-based, good API, production-ready</li><li><strong>ChromaDB</strong> — Python-native, simple, good for prototyping</li></ul><strong>ANN = Approximate Nearest Neighbors</strong> — trades perfect accuracy for massive speedup. ~95%+ recall in sub-ms."
+  },
+  {
+    cat: "B7: Production",
+    q: "What is incremental embedding and why does it matter?",
+    a: "When new articles are published, <strong>only embed the new articles</strong> — don't re-embed the entire corpus.<br><br>For a news organization like ZEIT publishing daily, re-embedding 500k articles every time would be wasteful. Store embeddings, append new ones incrementally."
+  },
+
+  // ─── B8: DOMAIN ADAPTATION ───
+  {
+    cat: "B8: Adaptation",
+    q: "What are the three levels of domain adaptation?",
+    a: "<ul><li><strong>Level 1: Better model selection</strong> — try multilingual, German-specific, or domain-relevant pre-trained models</li><li><strong>Level 2: Fine-tuning with synthetic pairs</strong> — generate training pairs from metadata (e.g., same-section = positive pair)</li><li><strong>Level 3: Domain pre-training</strong> — continue pre-training on your domain corpus (most expensive, most effective)</li></ul>"
+  },
+  {
+    cat: "B8: Adaptation",
+    q: "How do you generate training pairs from metadata?",
+    a: "Use <strong>existing metadata as noisy supervision</strong>:<ul><li>Same section tag → positive pair</li><li>Internal links between articles → positive pair</li><li>Article series → positive pairs</li><li>Overlapping entity tags → positive pair</li></ul>Editor feedback gives both <strong>evaluation data AND training data</strong>."
+  },
+
+  // ─── E: INTERVIEW DAY ───
+  {
+    cat: "E: Interview Day",
+    q: "What is the pair coding flow? (4 phases with times)",
+    a: "<ul><li><strong>1. Understand (5–10 min)</strong> — clarifying questions about input, scale, user, constraints</li><li><strong>2. Sketch (5–10 min)</strong> — write approach in markdown cell, 3-4 steps, check with interviewer</li><li><strong>3. Code (35–40 min)</strong> — build incrementally, run cells often, narrate decisions</li><li><strong>4. Reflect (5–10 min)</strong> — what you'd improve in production</li></ul>"
+  },
+  {
+    cat: "E: Interview Day",
+    q: "What are good things to say during the interview? (5 phrases)",
+    a: "<ul><li>\"I'm picking MiniLM because it's multilingual, fast, and well-established. For production we might benchmark against larger models.\"</li><li>\"Let me quickly sanity-check the data before we proceed.\"</li><li>\"In production I'd use a vector database here, but for 100 articles brute-force is fine.\"</li><li>\"Does this approach make sense to you, or would you like me to go in a different direction?\"</li><li>\"I don't remember the exact API — let me check the docs.\"</li></ul>"
+  },
+  {
+    cat: "E: Interview Day",
+    q: "What should you NOT do during the interview?",
+    a: "<ul><li><strong>Don't apologize</strong> for looking things up — it's normal and expected</li><li><strong>Don't stay silent</strong> when stuck — explain what you're thinking</li><li><strong>Don't over-engineer</strong> the prototype — keep it simple and working</li></ul>"
+  },
+  {
+    cat: "E: Interview Day",
+    q: "What are your 5 strongest stories to tell?",
+    a: "<ul><li><strong>Cornelsen</strong> — quality platform for AI evaluation, LLM tutoring app for 25k students</li><li><strong>AlgorithmWatch</strong> — fairness in embedding-based search systems</li><li><strong>Automation bias research</strong> — human oversight of AI systems</li><li><strong>Open Working Hours</strong> — full-stack independent build, datenjournalismus connection</li><li><strong>Z2X</strong> — personal connection to ZEIT's innovative culture</li></ul>"
+  },
+
+  // ─── A2: CORE IMPORTS ───
+  {
+    cat: "A2: Core Imports",
+    q: "Write the imports for embeddings & search from memory.",
+    a: "<pre>from sentence_transformers import SentenceTransformer\nfrom sklearn.metrics.pairwise import cosine_similarity\nimport numpy as np\nimport pandas as pd</pre>"
+  },
+  {
+    cat: "A2: Core Imports",
+    q: "Write the NER pipeline setup from memory.",
+    a: "<pre>from transformers import pipeline\n\nner = pipeline(\n    \"ner\",\n    model=\"fhswf/bert_de_ner\",\n    aggregation_strategy=\"simple\"\n)</pre>"
+  },
+  {
+    cat: "A2: Core Imports",
+    q: "Write the classification imports from memory.",
+    a: "<pre>from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import classification_report</pre>"
+  },
+  {
+    cat: "A2: Core Imports",
+    q: "Write the visualization + t-SNE imports from memory.",
+    a: "<pre>import matplotlib.pyplot as plt\nfrom sklearn.manifold import TSNE</pre>"
+  },
+  {
+    cat: "A2: Core Imports",
+    q: "Write the cross-encoder import from memory.",
+    a: "<pre>from sentence_transformers import CrossEncoder\n\nmodel = CrossEncoder(\n    \"cross-encoder/ms-marco-MiniLM-L-6-v2\"\n)</pre>"
+  },
+
+  // ─── A6: KEY PATTERNS ───
+  {
+    cat: "A6: Key Patterns",
+    q: "Write the cosine similarity search pattern from memory.",
+    a: "<pre>sims = cosine_similarity(\n    query_vec.reshape(1, -1),\n    corpus_vecs\n)[0]\ntop_k = sims.argsort()[::-1][:k]</pre><ul><li><code>[0]</code> flattens 2D→1D</li><li><code>[::-1]</code> reverses (descending)</li><li><code>[:k]</code> takes top k</li></ul>"
+  },
+  {
+    cat: "A6: Key Patterns",
+    q: "Write the date filtering before ranking pattern.",
+    a: "<pre>mask = df[\"date\"] >= date_from\nsims[~mask] = -1  # exclude before ranking</pre>This is <strong>filter-then-rank</strong> — correct for hard constraints. Setting excluded scores to -1 ensures they never appear in top-K."
+  },
+  {
+    cat: "A6: Key Patterns",
+    q: "Write the DataFrame results presentation pattern.",
+    a: "<pre>results = pd.DataFrame({\n    \"title\": df.iloc[top_k][\"title\"].values,\n    \"preview\": df.iloc[top_k][\"body\"].str[:100].values,\n    \"score\": sims[top_k]\n})</pre>"
+  },
+
+  // ─── B5 EXTRA: LLM BIAS ───
+  {
+    cat: "B5: Bias",
+    q: "How do you detect LLM bias in generation?",
+    a: "<ul><li><strong>Distributional analysis</strong> — run the same prompt 50x, check if the LLM defaults to a particular gender/identity</li><li><strong>Warmth-competence framing</strong> — does the LLM describe different groups using warmth words (caring, friendly) vs competence words (skilled, intelligent)?</li></ul>These reveal systematic biases in generation, separate from retrieval bias."
+  },
+];
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+
+let currentIndex = 0;
+let activeCategory = 'all';
+let activeFilter = 'all';
+let shuffled = false;
+let filteredCards = [...cards];
+let cardStatus = {}; // { cardIndex: 'known' | 'unknown' }
+
+// Load saved progress
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem('zeit-flashcards-progress');
+    if (saved) cardStatus = JSON.parse(saved);
+  } catch(e) {}
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem('zeit-flashcards-progress', JSON.stringify(cardStatus));
+  } catch(e) {}
+}
+
+// ══════════════════════════════════════════
+// CATEGORIES
+// ══════════════════════════════════════════
+
+function getCategories() {
+  const cats = new Map();
+  cards.forEach(c => {
+    cats.set(c.cat, (cats.get(c.cat) || 0) + 1);
+  });
+  return cats;
+}
+
+function renderCategories() {
+  const nav = document.getElementById('categoryNav');
+  const cats = getCategories();
+
+  let html = `<button class="cat-btn ${activeCategory === 'all' ? 'active' : ''}" onclick="setCategory('all')">All<span class="count">${cards.length}</span></button>`;
+
+  for (const [cat, count] of cats) {
+    const shortName = cat.split(': ')[1] || cat;
+    html += `<button class="cat-btn ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${shortName}<span class="count">${count}</span></button>`;
+  }
+
+  nav.innerHTML = html;
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  currentIndex = 0;
+  applyFilters();
+  renderCategories();
+  renderCard();
+}
+
+// ══════════════════════════════════════════
+// FILTERS
+// ══════════════════════════════════════════
+
+function setFilter(filter) {
+  if (filter === activeFilter && filter !== 'shuffle') return;
+  activeFilter = filter;
+  currentIndex = 0;
+  applyFilters();
+  renderCard();
+  updateFilterButtons();
+}
+
+function toggleShuffle() {
+  shuffled = !shuffled;
+  applyFilters();
+  renderCard();
+  updateFilterButtons();
+}
+
+function updateFilterButtons() {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    const f = btn.dataset.filter;
+    if (f === 'shuffle') {
+      btn.classList.toggle('active', shuffled);
+      btn.textContent = shuffled ? 'Shuffled' : 'Shuffle';
+    } else {
+      btn.classList.toggle('active', f === activeFilter);
+    }
+  });
+}
+
+function applyFilters() {
+  let pool = cards.map((c, i) => ({ ...c, origIndex: i }));
+
+  // Category filter
+  if (activeCategory !== 'all') {
+    pool = pool.filter(c => c.cat === activeCategory);
+  }
+
+  // Status filter
+  if (activeFilter === 'known') {
+    pool = pool.filter(c => cardStatus[c.origIndex] === 'known');
+  } else if (activeFilter === 'unknown') {
+    pool = pool.filter(c => cardStatus[c.origIndex] === 'unknown');
+  } else if (activeFilter === 'unseen') {
+    pool = pool.filter(c => !cardStatus[c.origIndex]);
+  }
+
+  // Shuffle
+  if (shuffled) {
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+  }
+
+  filteredCards = pool;
+  if (currentIndex >= filteredCards.length) {
+    currentIndex = Math.max(0, filteredCards.length - 1);
+  }
+}
+
+// ══════════════════════════════════════════
+// CARD RENDERING
+// ══════════════════════════════════════════
+
+function renderCard() {
+  const scene = document.getElementById('cardScene');
+  const card = document.getElementById('card');
+  const emptyState = document.getElementById('emptyState');
+  const pos = document.getElementById('cardPosition');
+
+  if (filteredCards.length === 0) {
+    scene.style.display = 'none';
+    document.querySelector('.controls').style.display = 'none';
+    emptyState.style.display = 'block';
+    pos.innerHTML = '';
+    updateStats();
+    return;
+  }
+
+  scene.style.display = 'block';
+  document.querySelector('.controls').style.display = 'flex';
+  emptyState.style.display = 'none';
+
+  const c = filteredCards[currentIndex];
+
+  // Unflip
+  card.classList.remove('flipped');
+
+  // Animate
+  scene.classList.remove('switching');
+  void scene.offsetWidth;
+  scene.classList.add('switching');
+
+  document.getElementById('frontCategory').textContent = c.cat;
+  document.getElementById('backCategory').textContent = c.cat;
+  document.getElementById('frontText').textContent = c.q;
+  document.getElementById('backText').innerHTML = c.a;
+
+  pos.innerHTML = `<span class="current">${currentIndex + 1}</span> of ${filteredCards.length}`;
+
+  updateStats();
+}
+
+function flipCard() {
+  const card = document.getElementById('card');
+  card.classList.toggle('flipped');
+}
+
+function nextCard() {
+  if (filteredCards.length === 0) return;
+  currentIndex = (currentIndex + 1) % filteredCards.length;
+  renderCard();
+}
+
+function prevCard() {
+  if (filteredCards.length === 0) return;
+  currentIndex = (currentIndex - 1 + filteredCards.length) % filteredCards.length;
+  renderCard();
+}
+
+function markCard(status) {
+  if (filteredCards.length === 0) return;
+  const c = filteredCards[currentIndex];
+  cardStatus[c.origIndex] = status;
+  saveProgress();
+
+  // If filtering by status and this card no longer matches, remove it
+  if (activeFilter === 'unseen' || activeFilter === 'unknown' || activeFilter === 'known') {
+    applyFilters();
+    if (currentIndex >= filteredCards.length) {
+      currentIndex = Math.max(0, filteredCards.length - 1);
+    }
+  } else {
+    // Just move to next
+    if (currentIndex < filteredCards.length - 1) {
+      currentIndex++;
+    }
+  }
+
+  renderCard();
+}
+
+function updateStats() {
+  const known = Object.values(cardStatus).filter(v => v === 'known').length;
+  const total = cards.length;
+  const remaining = total - known;
+
+  document.getElementById('statKnown').textContent = known;
+  document.getElementById('statRemaining').textContent = remaining;
+  document.getElementById('statTotal').textContent = total;
+
+  const pct = total > 0 ? (known / total * 100) : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function resetAll() {
+  if (confirm('Reset all progress? This cannot be undone.')) {
+    cardStatus = {};
+    saveProgress();
+    activeFilter = 'all';
+    currentIndex = 0;
+    applyFilters();
+    renderCard();
+    renderCategories();
+    updateFilterButtons();
+  }
+}
+
+// ══════════════════════════════════════════
+// KEYBOARD NAVIGATION
+// ══════════════════════════════════════════
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+  switch(e.key) {
+    case ' ':
+      e.preventDefault();
+      flipCard();
+      break;
+    case 'ArrowRight':
+      e.preventDefault();
+      nextCard();
+      break;
+    case 'ArrowLeft':
+      e.preventDefault();
+      prevCard();
+      break;
+    case '1':
+      markCard('unknown');
+      break;
+    case '2':
+      markCard('known');
+      break;
+    case 's':
+    case 'S':
+      toggleShuffle();
+      break;
+  }
+});
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+
+loadProgress();
+renderCategories();
+applyFilters();
+renderCard();
+updateFilterButtons();
+</script>
+</body>
+</html>
